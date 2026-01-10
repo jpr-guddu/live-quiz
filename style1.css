@@ -9,7 +9,6 @@
 html, body{
   width:100%;
   max-width:100%;
-  /* overflow-x:hidden; */
 }
 
 /* ================= SECTION ================= */
@@ -34,9 +33,7 @@ html, body{
   background:#2563eb;
   color:#fff;
 }
-.topNav button:hover{
-  background:#1e40af;
-}
+.topNav button:hover{background:#1e40af;}
 
 /* ================= BREADCRUMB ================= */
 .breadcrumb{
@@ -55,33 +52,50 @@ h2{
   color:#1f2937;
 }
 
-/* ================= LIST CONTAINER (DESKTOP) ================= */
-.examList,
-.subjectList,
-.chapterList,
-.classList{
-  display:flex;
-  gap:15px;
-  padding:10px 0 15px;
-}
+/* ================================================= */
+/* ================= DESKTOP / LAPTOP ================= */
+/* ================================================= */
+@media (min-width:769px){
 
-/* ================= CARD (DESKTOP) ================= */
-.examItem,
-.subjectItem,
-.chapterItem,
-.classItem{
-  flex:0 0 calc((100% - 30px) / 3);
-  padding:15px;
-  border-radius:12px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.08);
-}
+  html, body{overflow-x:auto;}
 
-.examItem h3,
-.subjectItem h3,
-.chapterItem h3,
-.classItem h3{
-  margin-bottom:8px;
-  font-size:16px;
+  .examList,
+  .subjectList,
+  .chapterList,
+  .classList{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    padding:10px 5px 15px;
+    scroll-snap-type:x mandatory;
+  }
+
+  /* SCROLLBAR */
+  .examList::-webkit-scrollbar,
+  .subjectList::-webkit-scrollbar,
+  .chapterList::-webkit-scrollbar,
+  .classList::-webkit-scrollbar{
+    height:6px;
+  }
+  .examList::-webkit-scrollbar-thumb,
+  .subjectList::-webkit-scrollbar-thumb,
+  .chapterList::-webkit-scrollbar-thumb,
+  .classList::-webkit-scrollbar-thumb{
+    background:#aaaaab;
+    border-radius:10px;
+  }
+
+  .examItem,
+  .subjectItem,
+  .chapterItem,
+  .classItem{
+    flex:0 0 auto;
+    min-width:280px;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    scroll-snap-align:start;
+  }
 }
 
 /* ================= START BUTTON ================= */
@@ -94,9 +108,7 @@ h2{
   background:#22c55e;
   color:#fff;
 }
-.startBtn:hover{
-  background:#15803d;
-}
+.startBtn:hover{background:#15803d;}
 
 /* ================= QUIZ LAYOUT ================= */
 .sscWrap1,
@@ -130,9 +142,7 @@ h2{
   border-radius:6px;
   cursor:pointer;
 }
-.label:hover{
-  background:#e5e7eb;
-}
+.label:hover{background:#e5e7eb;}
 
 /* ================= RIGHT PANEL ================= */
 .questionBox2{
@@ -148,11 +158,19 @@ h2{
 .quizHeader{
   display:flex;
   flex-direction:column;
-  gap:8px;
-  font-weight:bold;
+  gap:10px;
+  padding-bottom:10px;
 }
 
-/* ================= PROGRESS BAR ================= */
+.qhLeft,
+.qhRight{
+  display:flex;
+  justify-content:space-between;
+  font-weight:bold;
+  color:#000;
+}
+
+/* ================= TOTAL PROGRESS BAR ================= */
 .progressContainer{
   width:100%;
   height:8px;
@@ -199,54 +217,18 @@ h2{
   background:#64748b;
   color:#fff;
 }
-.navBtn button:hover{
-  background:#334155;
-}
+.navBtn button:hover{background:#334155;}
 
 /* ================================================= */
 /* ================= MOBILE HARD FIX ================= */
 /* ================================================= */
-
-/* ================= DESKTOP SCROLL ENABLE ================= */
-@media (min-width:769px){
-
-  html, body{
-    overflow-x:auto;
-  }
-
-  .examList,
-  .subjectList,
-  .chapterList,
-  .classList{
-    display:flex;
-    overflow-x:auto;               /* ✅ scrollbar */
-    scroll-snap-type:x mandatory;
-  }
-
-  .examItem,
-  .subjectItem,
-  .chapterItem,
-  .classItem{
-    min-width:280px;               /* force horizontal scroll */
-    flex:0 0 auto;
-    scroll-snap-align:start;
-  }
-}
-
-
-
 @media (max-width:768px){
 
-  /* 🔒 STOP HORIZONTAL MOVE */
-  html, body{
-    overflow-x:hidden !important;
-  }
+  html, body{overflow-x:hidden !important;}
 
-  /* ===== SIDEBAR ===== */
   .sidebar{display:none;}
   .mainAndFooter{margin-left:0;}
 
-  /* ===== LIST GRID FIX ===== */
   .examList,
   .subjectList,
   .chapterList,
@@ -254,13 +236,11 @@ h2{
     display:grid !important;
     grid-template-columns:repeat(2, minmax(0,1fr));
     gap:12px;
-
     overflow-x:hidden !important;
     scroll-snap-type:none !important;
     padding:10px 0;
   }
 
-  /* ===== CARD FIX ===== */
   .examItem,
   .subjectItem,
   .chapterItem,
@@ -271,7 +251,6 @@ h2{
     padding:12px;
   }
 
-  /* ===== QUIZ FIX ===== */
   .sscWrap1,
   .schoolWrap1{
     flex-direction:column;
@@ -284,16 +263,12 @@ h2{
     max-width:100%;
   }
 
-  /* ===== BUTTON FIX ===== */
   .navBtn{
     flex-direction:column;
     gap:10px;
   }
-  .navBtn button{
-    width:100%;
-  }
+  .navBtn button{width:100%;}
 
-  /* ===== TEXT OVERFLOW FIX ===== */
   h3, p, .label{
     word-break:break-word;
     overflow-wrap:anywhere;
