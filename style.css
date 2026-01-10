@@ -388,3 +388,70 @@ h2{
 
 }
 
+
+
+
+
+
+
+
+
+
+/* ================= MOBILE HARD FIX ================= */
+@media (max-width:768px){
+
+  html, body{
+    width:100%;
+    max-width:100%;
+    overflow-x:hidden !important;
+  }
+
+  /* ---------- REMOVE HORIZONTAL SCROLL SOURCE ---------- */
+  .examList,
+  .subjectList,
+  .chapterList,
+  .classList{
+    display:grid !important;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap:12px;
+
+    overflow-x:hidden !important;
+    scroll-snap-type:none !important;
+    padding:10px 0;
+  }
+
+  /* ---------- CARD FIX ---------- */
+  .examItem,
+  .subjectItem,
+  .chapterItem,
+  .classItem{
+    width:100%;
+    min-width:0 !important;   /* 🔥 MOST IMPORTANT */
+    flex:none !important;
+  }
+
+  /* ---------- QUIZ FIX ---------- */
+  .sscWrap1,
+  .schoolWrap1{
+    flex-direction:column;
+    width:100%;
+    overflow-x:hidden;
+  }
+
+  .questionBox,
+  .questionBox2{
+    width:100% !important;
+    max-width:100%;
+  }
+
+  /* ---------- TEXT OVERFLOW FIX ---------- */
+  .label,
+  p,
+  h3{
+    word-break:break-word;
+    overflow-wrap:anywhere;
+  }
+
+}
+
+
