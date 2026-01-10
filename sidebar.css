@@ -124,6 +124,7 @@ body{ overflow-x:hidden;
 .allElement {
   padding: 20px;
   min-height: 120vh; /* ensure page scroll */
+  background:#0f172a;
 }
 
 /* ========== FOOTER ========== */
