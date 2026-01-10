@@ -116,6 +116,7 @@ h2{
   display:flex;
   gap:20px;
   flex-wrap:wrap;
+  color:white;
 }
 
 /* ================= QUESTION BOX ================= */
