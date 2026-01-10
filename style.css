@@ -254,9 +254,9 @@ h2{
 }
 
 /* ================= MOBILE ================= */
-@media(max-width:1024px){
+/* @media(max-width:1024px){
   .questionBox,
   .questionBox2{
     width:100%;
   }
-}
+} */
