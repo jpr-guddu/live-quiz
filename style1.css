@@ -9,7 +9,7 @@
 html, body{
   width:100%;
   max-width:100%;
-  overflow-x:hidden;
+  /* overflow-x:hidden; */
 }
 
 /* ================= SECTION ================= */
@@ -206,6 +206,35 @@ h2{
 /* ================================================= */
 /* ================= MOBILE HARD FIX ================= */
 /* ================================================= */
+
+/* ================= DESKTOP SCROLL ENABLE ================= */
+@media (min-width:769px){
+
+  html, body{
+    overflow-x:auto;
+  }
+
+  .examList,
+  .subjectList,
+  .chapterList,
+  .classList{
+    display:flex;
+    overflow-x:auto;               /* ✅ scrollbar */
+    scroll-snap-type:x mandatory;
+  }
+
+  .examItem,
+  .subjectItem,
+  .chapterItem,
+  .classItem{
+    min-width:280px;               /* force horizontal scroll */
+    flex:0 0 auto;
+    scroll-snap-align:start;
+  }
+}
+
+
+
 @media (max-width:768px){
 
   /* 🔒 STOP HORIZONTAL MOVE */
