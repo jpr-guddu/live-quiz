@@ -12,7 +12,11 @@ html, body {
 
 /* ========== BODY ========== */
 
-body{ overflow-x:hidden; background:#d3d5d8; color:white; }
+body{ overflow-x:hidden; 
+     /* background:#d3d5d8;  */
+     background:#0f172a;
+     color:white; 
+    }
 
 
 /* ========== MAIN LAYOUT ========== */
