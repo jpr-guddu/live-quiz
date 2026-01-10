@@ -125,14 +125,14 @@ h2{
   }
 } */
 
-@media (max-width: 768px) {
+/* @media (max-width: 768px) {
   .examItem,
   .subjectItem,
   .chapterItem,
   .classItem {
     flex: 0 0 calc((100% - 15px) / 2); /* 📱 2 per row */
   }
-}
+} */
 
 
 /* ================= VERY SMALL PHONE ================= */
@@ -145,14 +145,14 @@ h2{
   }
 } */
 
-@media (max-width: 420px) {
+/* @media (max-width: 420px) {
   .examItem,
   .subjectItem,
   .chapterItem,
   .classItem {
     flex: 0 0 90%; /* smooth swipe */
   }
-}
+} */
 
 
 
@@ -280,3 +280,111 @@ h2{
     width:100%;
   }
 } */
+
+
+/* ================= MOBILE ONLY ================= */
+@media (max-width: 768px) {
+
+  /* ===== SIDEBAR ===== */
+  .sidebar{
+    display:none;
+  }
+
+  .mainAndFooter{
+    margin-left:0;
+  }
+
+  /* ===== HEADER ===== */
+  .header1{
+    padding:10px;
+    gap:10px;
+  }
+
+  .search input{
+    width:140px;
+    padding:6px 8px;
+  }
+
+  .actions button{
+    padding:6px 10px;
+    font-size:13px;
+  }
+
+  /* ===== CONTENT PADDING ===== */
+  .allElement{
+    padding:12px;
+  }
+
+  /* ===== LISTS : 2 ITEMS PER ROW ===== */
+  .classList,
+  .subjectList,
+  .chapterList,
+  .examList{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr); /* 🔥 2 per row */
+    gap:12px;
+  }
+
+  .classItem,
+  .subjectItem,
+  .chapterItem,
+  .examItem{
+    padding:12px;
+    border-radius:8px;
+    font-size:14px;
+  }
+
+  .classItem h3,
+  .subjectItem h3,
+  .chapterItem h3,
+  .examItem h3{
+    font-size:15px;
+  }
+
+  .startBtn{
+    padding:8px;
+    font-size:13px;
+  }
+
+  /* ===== QUIZ LAYOUT ===== */
+  .sscWrap1,
+  .schoolWrap1{
+    flex-direction:column; /* 🔥 vertical */
+    gap:15px;
+  }
+
+  .questionBox,
+  .questionBox2{
+    width:100%;
+  }
+
+  /* ===== OPTIONS ===== */
+  .label{
+    font-size:14px;
+    padding:8px;
+  }
+
+  /* ===== NAV BUTTON ===== */
+  .navBtn{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .navBtn button{
+    width:100%;
+  }
+
+  /* ===== PROGRESS DOTS ===== */
+  .pDot{
+    width:9px;
+    height:9px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer{
+    grid-template-columns: 1fr;
+    text-align:center;
+  }
+
+}
+
