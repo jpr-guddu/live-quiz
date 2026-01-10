@@ -116,24 +116,44 @@ h2{
 }
 
 /* ================= MOBILE OPTIMIZATION ================= */
-@media(max-width:768px){
+/* @media(max-width:768px){
   .examItem,
   .subjectItem,
   .chapterItem,
   .classItem{
     flex:0 0 calc((100% - 20px) / 3); /* 📱 mobile me bhi 3 */
   }
+} */
+
+@media (max-width: 768px) {
+  .examItem,
+  .subjectItem,
+  .chapterItem,
+  .classItem {
+    flex: 0 0 calc((100% - 15px) / 2); /* 📱 2 per row */
+  }
 }
 
+
 /* ================= VERY SMALL PHONE ================= */
-@media(max-width:420px){
+/* @media(max-width:420px){
   .examItem,
   .subjectItem,
   .chapterItem,
   .classItem{
     flex:0 0 85%;  /* smooth scroll feel */
   }
+} */
+
+@media (max-width: 420px) {
+  .examItem,
+  .subjectItem,
+  .chapterItem,
+  .classItem {
+    flex: 0 0 90%; /* smooth swipe */
+  }
 }
+
 
 
 /* ================= QUIZ LAYOUT ================= */
