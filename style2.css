@@ -1,0 +1,160 @@
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html, body{
+  width:100%;
+  max-width:100%;
+}
+
+/* ================= SECTION ================= */
+.section{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto 20px;
+  padding:15px;
+}
+
+/* ================= TOP NAV ================= */
+.topNav{
+  display:flex;
+  gap:10px;
+  margin-bottom:10px;
+}
+.topNav button{
+  padding:8px 14px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  background:#2563eb;
+  color:#fff;
+}
+.topNav button:hover{
+  background:#1e40af;
+}
+
+/* ================= BREADCRUMB ================= */
+.breadcrumb{
+  margin-bottom:10px;
+  font-size:14px;
+}
+.breadcrumb span{
+  cursor:pointer;
+  color:#2563eb;
+  font-weight:600;
+}
+
+/* ================= HEADINGS ================= */
+h2{
+  margin-bottom:15px;
+  color:#1f2937;
+}
+
+/* ================================================= */
+/* ================= DESKTOP / LAPTOP ================= */
+/* ================================================= */
+@media (min-width:769px){
+
+  html, body{
+    overflow-x:auto;
+  }
+
+  .examList,
+  .subjectList,
+  .chapterList,
+  .classList{
+    display:flex;
+    gap:15px;
+
+    overflow-x:auto;                 /* ✅ SCROLLBAR */
+    padding:10px 5px 15px;
+    scroll-snap-type:x mandatory;
+  }
+
+  /* ===== SCROLLBAR STYLE ===== */
+  .examList::-webkit-scrollbar,
+  .subjectList::-webkit-scrollbar,
+  .chapterList::-webkit-scrollbar,
+  .classList::-webkit-scrollbar{
+    height:6px;
+  }
+
+  .examList::-webkit-scrollbar-thumb,
+  .subjectList::-webkit-scrollbar-thumb,
+  .chapterList::-webkit-scrollbar-thumb,
+  .classList::-webkit-scrollbar-thumb{
+    background:#aaaaab;
+    border-radius:10px;
+  }
+
+  .examItem,
+  .subjectItem,
+  .chapterItem,
+  .classItem{
+    flex:0 0 auto;
+    min-width:280px;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    scroll-snap-align:start;
+  }
+}
+
+/* ================================================= */
+/* ================= MOBILE HARD FIX ================= */
+/* ================================================= */
+@media (max-width:768px){
+
+  html, body{
+    overflow-x:hidden !important;
+  }
+
+  .sidebar{display:none;}
+  .mainAndFooter{margin-left:0;}
+
+  .examList,
+  .subjectList,
+  .chapterList,
+  .classList{
+    display:grid !important;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:12px;
+
+    overflow-x:hidden !important;
+    scroll-snap-type:none !important;
+    padding:10px 0;
+  }
+
+  .examItem,
+  .subjectItem,
+  .chapterItem,
+  .classItem{
+    width:100%;
+    min-width:0 !important;
+    flex:none !important;
+    padding:12px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.08);
+  }
+
+  .sscWrap1,
+  .schoolWrap1{
+    flex-direction:column;
+    width:100%;
+  }
+
+  .questionBox,
+  .questionBox2{
+    width:100% !important;
+    max-width:100%;
+  }
+
+  h3, p, .label{
+    word-break:break-word;
+    overflow-wrap:anywhere;
+  }
+}
